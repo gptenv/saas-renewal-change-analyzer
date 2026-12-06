@@ -23,7 +23,7 @@ export function analyzeRenewals(input, { maxRows = 500 } = {}) {
   if (!input || typeof input !== 'object' || Array.isArray(input)) fail('Input must be an object.');
   if (!/^[A-Z]{3}$/.test(input.currency ?? '')) fail('currency must be a three-letter uppercase code.');
   if (!validDate(input.as_of)) fail('as_of must be a real YYYY-MM-DD calendar date.');
-  if (!Array.isArray(input.subscriptions) || input.subscriptions.length > maxRows) fail(`subscriptions must contain 0 to ${maxRows} rows.`);
+  if (!Array.isArray(input.subscriptions) || input.subscriptions.length < 1 || input.subscriptions.length > maxRows) fail(`subscriptions must contain 1 to ${maxRows} rows.`);
   const ids = new Set();
   const rows = input.subscriptions.map((s, i) => {
     if (!s || typeof s !== 'object') fail(`subscriptions[${i}] must be an object.`);

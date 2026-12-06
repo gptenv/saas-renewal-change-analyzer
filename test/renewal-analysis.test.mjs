@@ -18,3 +18,7 @@ test('rejects impossible dates and duplicate ids', () => {
   assert.throws(() => analyzeRenewals({ ...example, as_of: '2027-02-30' }), /real YYYY-MM-DD/);
   assert.throws(() => analyzeRenewals({ ...example, subscriptions: [example.subscriptions[0], example.subscriptions[0]] }), /Duplicate subscription/);
 });
+
+test('rejects an empty paid report', () => {
+  assert.throws(() => analyzeRenewals({ ...example, subscriptions: [] }), /1 to 500 rows/);
+});

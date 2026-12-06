@@ -55,9 +55,9 @@ export function analyzeRenewals(input, { maxRows = 500 } = {}) {
     currency: input.currency, as_of: input.as_of,
     methodology: 'Scenario comparison only. Annualized cost assumes the provided seat count and unit price apply for each billing period. Notice dates, contract rights, usage, taxes, discounts, and renewal terms are not verified.',
     counts: { subscriptions: rows.length, increases: rows.filter(r => Number(r.annualized_cost_change) > 0).length, passed_notice_deadlines: rows.filter(r => r.status === 'notice_deadline_passed').length },
-    current_annualized_total: money(total('current_annualized_cost')),
-    renewal_annualized_total: money(total('renewal_annualized_cost')),
-    annualized_cost_change_total: money(total('annualized_cost_change')),
+    current_annualized_total: money(Math.round(total('current_annualized_cost') * 10000)),
+    renewal_annualized_total: money(Math.round(total('renewal_annualized_cost') * 10000)),
+    annualized_cost_change_total: money(Math.round(total('annualized_cost_change') * 10000)),
     subscriptions: rows,
   };
 }

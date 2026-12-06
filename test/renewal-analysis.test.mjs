@@ -6,6 +6,9 @@ test('annualizes the proposed renewal and flags a deadline inside the review win
   const result = analyzeRenewals(example);
   assert.equal(result.counts.increases, 2);
   assert.equal(result.subscriptions[0].annualized_cost_change, '432');
+  assert.equal(result.current_annualized_total, '9792');
+  assert.equal(result.renewal_annualized_total, '13104');
+  assert.equal(result.annualized_cost_change_total, '3312');
   assert.equal(result.subscriptions[0].status, 'review_increase_before_deadline');
 });
 
